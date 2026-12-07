@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 15
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/server/(.*)",
+      "destination": "/__blocked_404__"
+    },
+    {
+      "source": "/package.json",
+      "destination": "/__blocked_404__"
+    },
+    {
+      "source": "/.env(.*)",
+      "destination": "/__blocked_404__"
+    }
+  ]
+}

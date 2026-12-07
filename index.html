@@ -166,19 +166,19 @@
             </div>
             <div class="speech-bubble">
               <div class="speech-tail" aria-hidden="true"></div>
-              <p class="speech-text" id="studentMascotSpeech">퀴즈를 풀기 전에 학번과 이름을 입력해 줘! 둘 다 입력해야 퀴즈 시작하기 버튼이 열려.</p>
+              <p class="speech-text" id="studentMascotSpeech">퀴즈를 풀기 전에 학번, 이름, 학과를 입력해 줘! 모두 입력해야 퀴즈를 시작할 수 있어.</p>
             </div>
           </div>
 
           <div class="flow-header">
             <span class="concept-category">퀴즈 준비 · 참여자 정보</span>
-            <h1 class="flow-title">학번과 이름을 입력해 주세요</h1>
+            <h1 class="flow-title">학번, 이름, 학과를 입력해 주세요</h1>
           </div>
 
           <div class="privacy-notice-box" role="note" aria-label="개인정보 수집 안내">
             <span class="privacy-badge">개인정보 수집 안내</span>
             <p class="privacy-text">
-              학습 참여 확인 및 퀴즈 결과·학습 코멘트 저장을 위해 <strong>학번</strong>과 <strong>이름</strong>을 수집합니다.
+              학습 참여 확인 및 퀴즈 결과·학습 코멘트 저장을 위해 <strong>학번</strong>, <strong>이름</strong>, <strong>학과</strong>를 수집합니다.
               입력한 정보는 퀴즈와 코멘트 작성을 마칠 때까지 유지되며, 수업 확인 목적으로만 사용됩니다.
             </p>
           </div>
@@ -209,6 +209,13 @@
                 maxlength="60"
               />
               <p class="field-hint" id="studentNameHint">실명을 입력해 주세요.</p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="departmentInput">학과 <span class="required-mark">*</span></label>
+              <input type="text" id="departmentInput" class="form-input"
+                placeholder="학과를 입력해 주세요" maxlength="100" />
+              <p class="field-hint">학과를 입력해야 퀴즈를 시작할 수 있습니다.</p>
             </div>
 
             <div class="flow-cta-row">

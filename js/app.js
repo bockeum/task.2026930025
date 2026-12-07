@@ -47,6 +47,7 @@
       studentInfoForm: document.getElementById('studentInfoForm'),
       studentIdInput: document.getElementById('studentIdInput'),
       studentNameInput: document.getElementById('studentNameInput'),
+      departmentInput: document.getElementById('departmentInput'),
       studentIdHint: document.getElementById('studentIdHint'),
       studentNameHint: document.getElementById('studentNameHint'),
       studentMascotImg: document.getElementById('studentMascotImg'),
@@ -93,7 +94,8 @@
       submissionId: null,
       student: {
         studentId: '',
-        studentName: ''
+        studentName: '',
+        department: ''
       },
       comments: {
         easy: '',
@@ -144,9 +146,11 @@
     function validateStudentInfo() {
       const rawId = els.studentIdInput.value.trim();
       const rawName = els.studentNameInput.value.trim();
+      const department = els.departmentInput.value.trim();
 
       state.student.studentId = rawId;
       state.student.studentName = rawName;
+      state.student.department = department;
 
       const hasIdInput = rawId.length > 0;
       const isIdDigits = /^\d+$/.test(rawId);
@@ -167,7 +171,7 @@
           '퀴즈를 풀기 전에 학번과 이름을 입력해 줘! 둘 다 입력해야 퀴즈 시작하기 버튼이 열려.';
       }
 
-      const allValid = isIdDigits && isNameValid;
+      const allValid = isIdDigits && isNameValid && department.length > 0;
       els.startQuizBtn.disabled = !allValid;
       return allValid;
     }
@@ -446,6 +450,7 @@
 
       els.studentIdInput.value = state.student.studentId;
       els.studentNameInput.value = state.student.studentName;
+      els.departmentInput.value = state.student.department;
       validateStudentInfo();
 
       els.prevBtn.disabled = false;
@@ -582,6 +587,7 @@
         submissionId: state.submissionId,
         studentId: state.student.studentId,
         studentName: state.student.studentName,
+        department: state.student.department,
         selectedAnswers: quizManager.getSelectedAnswersMap(),
         commentEasy: easy,
         commentImprove: improve,
@@ -665,6 +671,7 @@
 
     els.studentIdInput.addEventListener('input', validateStudentInfo);
     els.studentNameInput.addEventListener('input', validateStudentInfo);
+    els.departmentInput.addEventListener('input', validateStudentInfo);
     els.studentInfoForm.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!validateStudentInfo()) return;

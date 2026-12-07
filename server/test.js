@@ -54,6 +54,7 @@ async function runTests() {
     submissionId: 'sub_test_0001',
     studentId: '12',
     studentName: '김이루',
+    department: '컴퓨터공학과',
     selectedAnswers: { q1: 1, q2: 2, q3: 1, q4: 2, q5: 2 },
     commentEasy: '함수 정의가 쉬웠어요',
     commentImprove: '예제가 더 있으면 좋겠어요'
@@ -61,11 +62,25 @@ async function runTests() {
   assert.strictEqual(vShort.ok, true);
   assert.strictEqual(vShort.record.score, 100);
   assert.strictEqual(vShort.record.correctCount, 5);
+  assert.strictEqual(vShort.record.rowValues[2], '컴퓨터공학과');
+  assert.strictEqual(vShort.record.rowValues[14], 100);
+  assert.strictEqual(vShort.record.rowValues[17], 'sub_test_0001');
+
+  const vNoDepartment = validateAndGradePayload({
+    submissionId: 'sub_test_0004',
+    studentId: '12',
+    studentName: '김이루',
+    selectedAnswers: { q1: 1, q2: 2, q3: 1, q4: 2, q5: 2 },
+    commentEasy: '쉬웠어요',
+    commentImprove: '예제를 추가해 주세요'
+  });
+  assert.strictEqual(vNoDepartment.ok, false);
 
   const vLong = validateAndGradePayload({
     submissionId: 'sub_test_0002',
     studentId: '20261234567890',
     studentName: '박함수',
+    department: '수학과',
     selectedAnswers: { q1: 0, q2: 2, q3: 1, q4: 2, q5: 0 },
     commentEasy: '좋았습니다',
     commentImprove: '없습니다'
@@ -78,6 +93,7 @@ async function runTests() {
     submissionId: 'sub_test_0003',
     studentId: '2026A123',
     studentName: '홍길동',
+    department: '경영학과',
     selectedAnswers: { q1: 1, q2: 2, q3: 1, q4: 2, q5: 2 },
     commentEasy: '좋아요',
     commentImprove: '없어요'
@@ -91,6 +107,7 @@ async function runTests() {
       submissionId: 'sub_unconf_001',
       studentId: '2026001',
       studentName: '홍길동',
+      department: '경영학과',
       selectedAnswers: { q1: 1, q2: 2, q3: 1, q4: 2, q5: 2 },
       commentEasy: '이해 쉬움',
       commentImprove: '개선점'
@@ -115,6 +132,7 @@ async function runTests() {
       submissionId: 'sub_dedup_12345',
       studentId: '20261122',
       studentName: '이루매',
+      department: '컴퓨터공학과',
       selectedAnswers: { q1: 1, q2: 2, q3: 1, q4: 2, q5: 2 },
       commentEasy: '설명이 친절함',
       commentImprove: '퀴즈 더 추가'
@@ -168,6 +186,7 @@ async function runTests() {
       submissionId: 'sub_retry_99999',
       studentId: '999',
       studentName: '재시도',
+      department: '수학과',
       selectedAnswers: { q1: 1, q2: 2, q3: 1, q4: 2, q5: 2 },
       commentEasy: '쉬움',
       commentImprove: '개선'
@@ -191,6 +210,52 @@ async function runTests() {
   assert(!/docs\.google\.com\/spreadsheets/i.test(adapterJs + appJs + html));
   assert(!/script\.google\.com/i.test(adapterJs + appJs + html));
   assert(!/PRIVATE KEY/i.test(adapterJs + appJs + html));
+
+  // 6. Verify Vercel API handlers (including pre-parsed req.body)
+  const vercelHealth = require('../api/health');
+  const vercelSubmissions = require('../api/submissions');
+
+  let healthStatus = 0;
+  let healthBody = '';
+  vercelHealth(
+    { method: 'GET' },
+    {
+      writeHead(code) {
+        healthStatus = code;
+      },
+      end(txt) {
+        healthBody = txt;
+      }
+    }
+  );
+  assert.strictEqual(healthStatus, 200);
+  assert.strictEqual(JSON.parse(healthBody).ok, true);
+
+  let subStatus = 0;
+  let subBody = '';
+  await vercelSubmissions(
+    {
+      method: 'POST',
+      body: {
+        submissionId: 'sub_bad',
+        studentId: 'abc',
+        studentName: '',
+        selectedAnswers: {},
+        commentEasy: '',
+        commentImprove: ''
+      }
+    },
+    {
+      writeHead(code) {
+        subStatus = code;
+      },
+      end(txt) {
+        subBody = txt;
+      }
+    }
+  );
+  assert.strictEqual(subStatus, 400);
+  assert.strictEqual(JSON.parse(subBody).ok, false);
 
   const ids = [...appJs.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)].map((m) => m[1]);
   const dynamicIds = new Set(['infoStepPill', 'quizStepPill', 'commentStepPill']);

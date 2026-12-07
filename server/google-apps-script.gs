@@ -28,15 +28,15 @@ function doPost(e) {
     var sheetName = PropertiesService.getScriptProperties().getProperty('SHEET_NAME') || '응답';
     var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
 
-    // 첫 행 헤더 자동 생성
-    if (sheet.getLastRow() === 0 && Array.isArray(payload.headers)) {
-      sheet.appendRow(payload.headers);
+    // 기존 16열 헤더도 현재 제출 데이터의 열 순서로 맞춘다.
+    if (Array.isArray(payload.headers) && payload.headers.length === 18) {
+      sheet.getRange(1, 1, 1, 18).setValues([payload.headers]);
     }
 
     var submissionId = payload.record && payload.record.submissionId;
     var rowValues = payload.record && payload.record.rowValues;
 
-    if (!submissionId || !Array.isArray(rowValues)) {
+    if (!submissionId || !Array.isArray(rowValues) || rowValues.length !== 18) {
       return ContentService.createTextOutput(
         JSON.stringify({ ok: false, error: 'Invalid record payload' })
       ).setMimeType(ContentService.MimeType.JSON);
@@ -45,7 +45,7 @@ function doPost(e) {
     // submissionId 기준 중복 저장 방지
     var lastRow = sheet.getLastRow();
     if (lastRow > 1) {
-      var existingIds = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+      var existingIds = sheet.getRange(2, 18, lastRow - 1, 1).getValues();
       for (var i = 0; i < existingIds.length; i++) {
         if (existingIds[i][0] === submissionId) {
           return ContentService.createTextOutput(

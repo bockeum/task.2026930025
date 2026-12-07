@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이루매와 함께하는 파이썬 함수 기초</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- 상단 진행률 헤더 -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="brand-badge">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-title">파이썬 함수 기초</span>
+        </div>
+
+        <div class="progress-area" aria-label="학습 진행률">
+          <div class="progress-meta">
+            <span id="progressLabel" class="progress-label">개념 1 / 8 · 함수 정의</span>
+            <span id="progressPercent" class="progress-percent">12%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12"
+            id="progressTrack">
+            <div class="progress-fill" id="progressFill" style="width: 12.5%;"></div>
+          </div>
+          <nav class="step-pills" id="stepPills" aria-label="단계별 이동"></nav>
+        </div>
+
+        <div class="stage-pill" id="stageBadge">학습 중</div>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="main-stage" id="mainStage">
+      <!-- 학습 화면 (1~8단계) -->
+      <section class="lesson-view" id="lessonView" aria-live="polite">
+        <div class="lesson-grid">
+          <!-- 왼쪽 열: 개념 설명 + 이루매 말풍선 + 핵심 포인트 -->
+          <div class="lesson-left">
+            <article class="card concept-card">
+              <div class="concept-header">
+                <span class="concept-category" id="conceptCategory">1단계 · 함수의 기초</span>
+                <span class="concept-number" id="conceptNumber">01 / 08</span>
+              </div>
+              <h1 class="concept-title" id="conceptTitle">함수 정의</h1>
+              <p class="concept-desc" id="conceptDesc"></p>
+              <div class="key-point-box" id="keyPointBox">
+                <span class="key-point-tag">핵심 정리</span>
+                <p class="key-point-text" id="keyPointText"></p>
+              </div>
+            </article>
+
+            <!-- 이루매 캐릭터 & 말풍선 -->
+            <div class="mascot-card card">
+              <div class="mascot-avatar-wrap" id="mascotAvatarWrap">
+                <img id="mascotImg" src="assets/irumae-front.png" alt="서울시립대학교 마스코트 이루매" class="mascot-img" />
+                <span class="mascot-name">이루매</span>
+              </div>
+              <div class="speech-bubble" id="speechBubble">
+                <div class="speech-tail" aria-hidden="true"></div>
+                <p class="speech-text" id="mascotSpeech"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 오른쪽 열: 코드 + 실행해 보기 + 값 전달 시각화 + 실행 결과 -->
+          <div class="lesson-right">
+            <article class="card code-card">
+              <div class="card-toolbar">
+                <div class="toolbar-left">
+                  <span class="window-dots" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                  </span>
+                  <span class="file-label" id="codeFileLabel">lesson_01.py</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-run" id="runBtn">
+                  <span class="btn-icon" aria-hidden="true">▶</span>
+                  <span id="runBtnLabel">실행해 보기</span>
+                </button>
+              </div>
+              <div class="code-block" id="codeBlock" role="region" aria-label="파이썬 예제 코드"></div>
+            </article>
+
+            <!-- 값 전달 & 실행 과정 시각화 -->
+            <article class="card visualizer-card">
+              <div class="visualizer-header">
+                <div class="visualizer-title-wrap">
+                  <span class="visualizer-badge">동작 과정 시각화</span>
+                  <h2 class="visualizer-title" id="visualizerTitle">함수가 어떻게 동작할까요?</h2>
+                </div>
+                <span class="visualizer-step-pill" id="visualizerStepPill">실행 대기</span>
+              </div>
+              <div class="visualizer-stage" id="visualizerStage"></div>
+            </article>
+
+            <!-- 실행 결과 콘솔 -->
+            <article class="card console-card">
+              <div class="console-header">
+                <span class="console-title">실행 결과</span>
+                <span class="console-status" id="consoleStatus">대기 중</span>
+              </div>
+              <pre class="console-output" id="consoleOutput"><code>▶ 실행해 보기 버튼을 누르면 결과가 표시됩니다.</code></pre>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 퀴즈 화면 (8개 학습 완료 후에만 표시) -->
+      <section class="quiz-view hidden" id="quizView" aria-live="polite">
+        <div class="quiz-header-card card">
+          <div class="quiz-header-left">
+            <span class="concept-category">최종 확인 퀴즈 · 5문항</span>
+            <h1 class="quiz-title">배운 내용을 퀴즈로 확인해 볼까요?</h1>
+            <p class="quiz-subtitle">
+              모든 문항의 답을 하나씩 선택하면 <strong>제출하기</strong> 버튼이 활성화됩니다.
+            </p>
+          </div>
+          <div class="quiz-mascot-inline">
+            <img src="assets/irumae-right.png" alt="이루매" class="quiz-mascot-img" />
+            <div class="quiz-progress-counter">
+              선택 완료 <strong id="quizAnsweredCount">0</strong> / 5문항
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-questions-list" id="quizQuestionsList"></div>
+
+        <!-- 결과 요약 카드 (제출 후 표시) -->
+        <div class="quiz-result-panel hidden" id="quizResultPanel"></div>
+      </section>
+    </main>
+
+    <!-- 하단 네비게이션 바 -->
+    <footer class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button type="button" class="btn btn-secondary" id="prevBtn">
+          ← 이전 개념
+        </button>
+
+        <div class="nav-center-hint" id="navCenterHint">
+          실행해 보기를 눌러 값의 흐름을 직접 확인해 보세요!
+        </div>
+
+        <div class="nav-right-actions">
+          <button type="button" class="btn btn-primary" id="nextBtn">
+            다음 개념 →
+          </button>
+          <button type="button" class="btn btn-primary hidden" id="submitQuizBtn" disabled>
+            제출하기
+          </button>
+          <button type="button" class="btn btn-primary hidden" id="retryQuizBtn">
+            퀴즈 다시 풀기
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/lessons.js" defer></script>
+  <script src="js/visualizer.js" defer></script>
+  <script src="js/sheetsAdapter.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+
+</html>

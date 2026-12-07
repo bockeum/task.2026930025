@@ -1,0 +1,13 @@
+{
+  "name": "irumae-python-basics",
+  "version": "1.0.0",
+  "description": "이루매와 함께하는 파이썬 함수 기초 학습 웹앱 및 구글 시트 연동 서버",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node server/test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

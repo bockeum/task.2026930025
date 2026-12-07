@@ -25,27 +25,81 @@
 
         <div class="progress-area" aria-label="학습 진행률">
           <div class="progress-meta">
-            <span id="progressLabel" class="progress-label">개념 1 / 8 · 함수 정의</span>
-            <span id="progressPercent" class="progress-percent">12%</span>
+            <span id="progressLabel" class="progress-label">개념 0 / 8 · 학습 안내</span>
+            <span id="progressPercent" class="progress-percent">0%</span>
           </div>
-          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12"
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
             id="progressTrack">
-            <div class="progress-fill" id="progressFill" style="width: 12.5%;"></div>
+            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
           </div>
           <nav class="step-pills" id="stepPills" aria-label="단계별 이동"></nav>
         </div>
 
-        <div class="stage-pill" id="stageBadge">학습 중</div>
+        <div class="stage-pill" id="stageBadge">학습 안내</div>
       </div>
     </header>
 
     <!-- 메인 콘텐츠 영역 -->
     <main class="main-stage" id="mainStage">
+      <!-- 시작 소개 화면 (진도 0/8) -->
+      <section class="intro-view" id="introView" aria-live="polite">
+        <div class="card intro-card">
+          <div class="intro-header">
+            <span class="concept-category">파이썬 기초 입문 · 총 8단계 + 퀴즈</span>
+            <h1 class="intro-title">이루매와 함께하는 파이썬 함수 기초</h1>
+          </div>
+
+          <div class="intro-mascot-stage">
+            <div class="mascot-avatar-wrap intro-mascot-wrap">
+              <img src="assets/irumae.png" alt="서울시립대학교 마스코트 이루매" class="intro-mascot-img" />
+              <span class="mascot-name">이루매</span>
+            </div>
+            <div class="speech-bubble intro-speech-bubble">
+              <div class="speech-tail" aria-hidden="true"></div>
+              <p class="speech-text intro-speech-text">안녕! 나는 이루매야. 여기서는 파이썬 함수를 정의하고 호출하는 방법부터 여러 종류의 값을 전달하는 방법까지 차례대로 배울 거야. 예제를 실행해 보고, 마지막에는 객관식 퀴즈 5문제로 확인해 보자!</p>
+            </div>
+          </div>
+
+          <div class="intro-highlights" aria-label="학습 구성 미리보기">
+            <div class="intro-highlight-item">
+              <span class="intro-highlight-badge">1~2단계</span>
+              <span class="intro-highlight-text">함수 정의와 호출</span>
+            </div>
+            <div class="intro-highlight-item">
+              <span class="intro-highlight-badge">3~8단계</span>
+              <span class="intro-highlight-text">매개변수와 5가지 값 전달</span>
+            </div>
+            <div class="intro-highlight-item">
+              <span class="intro-highlight-badge">마무리</span>
+              <span class="intro-highlight-text">객관식 퀴즈 5문항</span>
+            </div>
+          </div>
+
+          <div class="intro-actions">
+            <button type="button" class="btn btn-primary btn-start-learning" id="startLearningBtn">
+              학습 시작하기 →
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- 학습 화면 (1~8단계) -->
-      <section class="lesson-view" id="lessonView" aria-live="polite">
+      <section class="lesson-view hidden" id="lessonView" aria-live="polite">
         <div class="lesson-grid">
-          <!-- 왼쪽 열: 개념 설명 + 이루매 말풍선 + 핵심 포인트 -->
+          <!-- 왼쪽 열: 이루매 말풍선 + 개념 설명 + 핵심 포인트 -->
           <div class="lesson-left">
+            <!-- 이루매 캐릭터 & 말풍선 -->
+            <div class="mascot-card card">
+              <div class="mascot-avatar-wrap" id="mascotAvatarWrap">
+                <img id="mascotImg" src="assets/irumae.png" alt="서울시립대학교 마스코트 이루매" class="mascot-img" />
+                <span class="mascot-name">이루매</span>
+              </div>
+              <div class="speech-bubble" id="speechBubble">
+                <div class="speech-tail" aria-hidden="true"></div>
+                <p class="speech-text" id="mascotSpeech"></p>
+              </div>
+            </div>
+
             <article class="card concept-card">
               <div class="concept-header">
                 <span class="concept-category" id="conceptCategory">1단계 · 함수의 기초</span>
@@ -58,18 +112,6 @@
                 <p class="key-point-text" id="keyPointText"></p>
               </div>
             </article>
-
-            <!-- 이루매 캐릭터 & 말풍선 -->
-            <div class="mascot-card card">
-              <div class="mascot-avatar-wrap" id="mascotAvatarWrap">
-                <img id="mascotImg" src="assets/irumae-front.png" alt="서울시립대학교 마스코트 이루매" class="mascot-img" />
-                <span class="mascot-name">이루매</span>
-              </div>
-              <div class="speech-bubble" id="speechBubble">
-                <div class="speech-tail" aria-hidden="true"></div>
-                <p class="speech-text" id="mascotSpeech"></p>
-              </div>
-            </div>
           </div>
 
           <!-- 오른쪽 열: 코드 + 실행해 보기 + 값 전달 시각화 + 실행 결과 -->
@@ -114,18 +156,85 @@
         </div>
       </section>
 
-      <!-- 퀴즈 화면 (8개 학습 완료 후에만 표시) -->
+      <!-- 학번·이름 입력 화면 (8개 학습 완료 후) -->
+      <section class="student-info-view hidden" id="studentInfoView" aria-live="polite">
+        <div class="card flow-card">
+          <div class="mascot-card-inline">
+            <div class="mascot-avatar-wrap">
+              <img id="studentMascotImg" src="assets/irumae.png" alt="공부하는 이루매" class="mascot-img" />
+              <span class="mascot-name">이루매</span>
+            </div>
+            <div class="speech-bubble">
+              <div class="speech-tail" aria-hidden="true"></div>
+              <p class="speech-text" id="studentMascotSpeech">퀴즈를 풀기 전에 학번과 이름을 입력해 줘! 둘 다 입력해야 퀴즈 시작하기 버튼이 열려.</p>
+            </div>
+          </div>
+
+          <div class="flow-header">
+            <span class="concept-category">퀴즈 준비 · 참여자 정보</span>
+            <h1 class="flow-title">학번과 이름을 입력해 주세요</h1>
+          </div>
+
+          <div class="privacy-notice-box" role="note" aria-label="개인정보 수집 안내">
+            <span class="privacy-badge">개인정보 수집 안내</span>
+            <p class="privacy-text">
+              학습 참여 확인 및 퀴즈 결과·학습 코멘트 저장을 위해 <strong>학번</strong>과 <strong>이름</strong>을 수집합니다.
+              입력한 정보는 퀴즈와 코멘트 작성을 마칠 때까지 유지되며, 수업 확인 목적으로만 사용됩니다.
+            </p>
+          </div>
+
+          <form class="student-form" id="studentInfoForm" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="studentIdInput">학번 <span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="studentIdInput"
+                class="form-input"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="숫자만 입력해 주세요 (자리수 제한 없음)"
+                maxlength="30"
+              />
+              <p class="field-hint" id="studentIdHint">숫자(0~9)로만 이루어져야 합니다.</p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="studentNameInput">이름 <span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="studentNameInput"
+                class="form-input"
+                autocomplete="name"
+                placeholder="이름을 입력해 주세요"
+                maxlength="60"
+              />
+              <p class="field-hint" id="studentNameHint">실명을 입력해 주세요.</p>
+            </div>
+
+            <div class="flow-cta-row">
+              <button type="submit" class="btn btn-primary btn-lg" id="startQuizBtn" disabled>
+                퀴즈 시작하기 →
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 퀴즈 화면 (학번·이름 입력 후 표시) -->
       <section class="quiz-view hidden" id="quizView" aria-live="polite">
         <div class="quiz-header-card card">
           <div class="quiz-header-left">
-            <span class="concept-category">최종 확인 퀴즈 · 5문항</span>
+            <div class="quiz-meta-row">
+              <span class="concept-category">최종 확인 퀴즈 · 5문항</span>
+              <span class="student-chip" id="quizStudentBadge"></span>
+            </div>
             <h1 class="quiz-title">배운 내용을 퀴즈로 확인해 볼까요?</h1>
             <p class="quiz-subtitle">
-              모든 문항의 답을 하나씩 선택하면 <strong>제출하기</strong> 버튼이 활성화됩니다.
+              모든 문항의 답을 하나씩 선택하면 <strong>채점하기</strong> 버튼이 활성화됩니다.
             </p>
           </div>
           <div class="quiz-mascot-inline">
-            <img src="assets/irumae-right.png" alt="이루매" class="quiz-mascot-img" />
+            <img src="assets/irumae.png" alt="응원하는 이루매" class="quiz-mascot-img" />
             <div class="quiz-progress-counter">
               선택 완료 <strong id="quizAnsweredCount">0</strong> / 5문항
             </div>
@@ -134,13 +243,98 @@
 
         <div class="quiz-questions-list" id="quizQuestionsList"></div>
 
-        <!-- 결과 요약 카드 (제출 후 표시) -->
+        <!-- 채점 결과 요약 카드 (채점 후 표시) -->
         <div class="quiz-result-panel hidden" id="quizResultPanel"></div>
+      </section>
+
+      <!-- 코멘트 입력 화면 (퀴즈 채점 후 표시) -->
+      <section class="comment-view hidden" id="commentView" aria-live="polite">
+        <div class="card flow-card">
+          <div class="mascot-card-inline">
+            <div class="mascot-avatar-wrap">
+              <img id="commentMascotImg" src="assets/irumae.png" alt="꽃다발을 든 이루매" class="mascot-img" />
+              <span class="mascot-name">이루매</span>
+            </div>
+            <div class="speech-bubble">
+              <div class="speech-tail" aria-hidden="true"></div>
+              <p class="speech-text" id="commentMascotSpeech">퀴즈까지 잘 풀었어! 마지막으로 학습 소감을 두 가지 적어 주고 결과 제출하기를 눌러 줘.</p>
+            </div>
+          </div>
+
+          <div class="flow-header">
+            <div class="quiz-meta-row">
+              <span class="concept-category">학습 소감 · 코멘트 입력</span>
+              <span class="student-chip" id="commentStudentSummary"></span>
+            </div>
+            <h1 class="flow-title">오늘 학습은 어땠나요?</h1>
+          </div>
+
+          <form class="comment-form" id="commentForm" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="commentEasyInput">
+                코멘트1 <span class="required-mark">*</span>
+              </label>
+              <textarea
+                id="commentEasyInput"
+                class="form-textarea"
+                rows="4"
+                placeholder="코멘트1을 입력해 주세요."
+                maxlength="2000"
+              ></textarea>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="commentImproveInput">
+                코멘트2 <span class="required-mark">*</span>
+              </label>
+              <textarea
+                id="commentImproveInput"
+                class="form-textarea"
+                rows="4"
+                placeholder="코멘트2를 입력해 주세요."
+                maxlength="2000"
+              ></textarea>
+            </div>
+
+            <!-- 저장 실패 시 오류 안내 및 재시도 영역 -->
+            <div class="submit-error-box hidden" id="submitErrorBox" role="alert">
+              <img src="assets/irumae.png" alt="비 맞는 이루매" class="error-mascot-img" />
+              <div class="submit-error-content">
+                <strong class="submit-error-title">저장에 실패했습니다</strong>
+                <p class="submit-error-text" id="submitErrorText"></p>
+                <button type="button" class="btn btn-secondary btn-retry-submit" id="retrySubmitBtn">
+                  다시 제출하기
+                </button>
+              </div>
+            </div>
+
+            <div class="flow-cta-row">
+              <button type="submit" class="btn btn-primary btn-lg" id="submitFinalBtn" disabled>
+                결과 제출하기
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 제출 완료 화면 (구글 시트 저장 성공 후에만 표시) -->
+      <section class="complete-view hidden" id="completeView" aria-live="polite">
+        <div class="card complete-card">
+          <div class="complete-mascot-wrap">
+            <img src="assets/irumae.png" alt="축하하는 이루매" class="complete-mascot-img" />
+          </div>
+          <span class="concept-category">제출 완료</span>
+          <h1 class="complete-title">함수 학습과 퀴즈를 모두 마쳤어요. 수고했어요!</h1>
+          <p class="complete-subtitle">
+            학번, 이름, 퀴즈 응답과 학습 소감이 안전하게 저장되었습니다.
+          </p>
+          <div class="complete-summary-box" id="completeSummaryBox"></div>
+        </div>
       </section>
     </main>
 
     <!-- 하단 네비게이션 바 -->
-    <footer class="bottom-nav">
+    <footer class="bottom-nav hidden" id="bottomNav">
       <div class="bottom-nav-inner">
         <button type="button" class="btn btn-secondary" id="prevBtn">
           ← 이전 개념
@@ -154,11 +348,11 @@
           <button type="button" class="btn btn-primary" id="nextBtn">
             다음 개념 →
           </button>
-          <button type="button" class="btn btn-primary hidden" id="submitQuizBtn" disabled>
-            제출하기
+          <button type="button" class="btn btn-primary hidden" id="gradeQuizBtn" disabled>
+            채점하기
           </button>
-          <button type="button" class="btn btn-primary hidden" id="retryQuizBtn">
-            퀴즈 다시 풀기
+          <button type="button" class="btn btn-primary hidden" id="toCommentBtn">
+            코멘트 입력하기 →
           </button>
         </div>
       </div>
